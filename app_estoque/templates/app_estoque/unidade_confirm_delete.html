@@ -1,0 +1,64 @@
+{% extends 'app_estoque/base.html' %}
+
+{% block title %}Deletar Unidade - Controle de Estoque{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Confirmar Exclusão
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <h6><i class="bi bi-exclamation-triangle"></i> Atenção!</h6>
+                    <p class="mb-0">Você está prestes a deletar a unidade <strong>{{ unidade.nome_unidade }} ({{ unidade.sigla }})</strong>.</p>
+                </div>
+                
+                {% if produtos_vinculados > 0 %}
+                    <div class="alert alert-danger">
+                        <h6><i class="bi bi-x-circle"></i> Não é possível deletar!</h6>
+                        <p class="mb-0">
+                            Esta unidade possui <strong>{{ produtos_vinculados }}</strong> produto(s) vinculado(s). 
+                            Para deletar a unidade, primeiro altere os produtos para usar outra unidade.
+                        </p>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        <h6><i class="bi bi-info-circle"></i> Informações da Unidade:</h6>
+                        <ul class="mb-0">
+                            <li><strong>Nome:</strong> {{ unidade.nome_unidade }}</li>
+                            <li><strong>Sigla:</strong> {{ unidade.sigla }}</li>
+                            <li><strong>Produtos vinculados:</strong> {{ produtos_vinculados }}</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <h6><i class="bi bi-exclamation-triangle"></i> Esta ação não pode ser desfeita!</h6>
+                        <p class="mb-0">A unidade será permanentemente removida do sistema.</p>
+                    </div>
+                {% endif %}
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'estoque:unidade_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i>
+                            Cancelar
+                        </a>
+                        {% if produtos_vinculados == 0 %}
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i>
+                                Confirmar Exclusão
+                            </button>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

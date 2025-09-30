@@ -1,0 +1,248 @@
+{% extends 'app_estoque/base.html' %}
+
+{% block title %}Dashboard - Controle de Estoque{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="h3 mb-4">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </h1>
+    </div>
+</div>
+
+<!-- Cards de estatísticas -->
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stats-number">{{ total_produtos }}</div>
+                    <div class="stats-label">Total de Produtos</div>
+                </div>
+                <div>
+                    <i class="bi bi-box" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stats-card" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stats-number">{{ produtos_baixo_estoque }}</div>
+                    <div class="stats-label">Estoque Baixo</div>
+                </div>
+                <div>
+                    <i class="bi bi-exclamation-triangle" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stats-card" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stats-number">{{ total_fornecedores }}</div>
+                    <div class="stats-label">Fornecedores</div>
+                </div>
+                <div>
+                    <i class="bi bi-truck" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stats-card" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stats-number">{{ total_clientes }}</div>
+                    <div class="stats-label">Clientes</div>
+                </div>
+                <div>
+                    <i class="bi bi-people" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Estatísticas do mês -->
+<div class="row mb-4">
+    <div class="col-lg-6 mb-3">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-arrow-down-circle"></i>
+                    Entradas do Mês
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <h2 class="text-success">{{ entradas_mes }}</h2>
+                <p class="text-muted mb-0">Itens recebidos este mês</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 mb-3">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-arrow-up-circle"></i>
+                    Saídas do Mês
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <h2 class="text-danger">{{ saidas_mes }}</h2>
+                <p class="text-muted mb-0">Itens vendidos este mês</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Produtos com estoque baixo -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Produtos com Estoque Baixo
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if produtos_baixo_estoque_lista %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Estoque</th>
+                                    <th>Mínimo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for produto in produtos_baixo_estoque_lista %}
+                                <tr>
+                                    <td>
+                                        <a href="{% url 'estoque:produto_detail' produto.pk %}" class="text-decoration-none">
+                                            {{ produto.nome_produto }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-danger">{{ produto.estoque_atual }}</span>
+                                    </td>
+                                    <td>{{ produto.estoque_minimo }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{% url 'estoque:produto_list' %}?estoque=baixo" class="btn btn-warning btn-sm">
+                            Ver Todos
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-check-circle" style="font-size: 2rem;"></i>
+                        <p class="mt-2 mb-0">Nenhum produto com estoque baixo!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Movimentações recentes -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-clock-history"></i>
+                    Movimentações Recentes
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if movimentacoes_recentes %}
+                    <div class="list-group list-group-flush">
+                        {% for movimentacao in movimentacoes_recentes %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <div>
+                                <h6 class="mb-1">{{ movimentacao.produto.nome_produto }}</h6>
+                                <small class="text-muted">
+                                    {{ movimentacao.data_movimentacao|date:"d/m/Y H:i" }}
+                                </small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-{% if movimentacao.tipo_movimentacao == 'ENTRADA' %}success{% else %}danger{% endif %}">
+                                    {{ movimentacao.get_tipo_movimentacao_display }}
+                                </span>
+                                <div class="small text-muted">
+                                    {{ movimentacao.quantidade }} {{ movimentacao.produto.unidade.sigla }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{% url 'estoque:movimentacao_list' %}" class="btn btn-info btn-sm">
+                            Ver Todas
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mt-2 mb-0">Nenhuma movimentação registrada</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Ações rápidas -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-lightning"></i>
+                    Ações Rápidas
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <a href="{% url 'estoque:produto_create' %}" class="btn btn-outline-primary btn-custom w-100">
+                            <i class="bi bi-plus-circle"></i>
+                            Novo Produto
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <a href="{% url 'estoque:movimentacao_create' %}" class="btn btn-outline-success btn-custom w-100">
+                            <i class="bi bi-arrow-left-right"></i>
+                            Nova Movimentação
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <a href="{% url 'estoque:fornecedor_create' %}" class="btn btn-outline-info btn-custom w-100">
+                            <i class="bi bi-truck"></i>
+                            Novo Fornecedor
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <a href="{% url 'estoque:cliente_create' %}" class="btn btn-outline-warning btn-custom w-100">
+                            <i class="bi bi-people"></i>
+                            Novo Cliente
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

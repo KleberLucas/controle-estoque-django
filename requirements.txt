@@ -1,0 +1,15 @@
+# Dependências do Sistema de Controle de Estoque
+# Django - Framework web principal
+Django==5.2.6
+
+# Pillow - Biblioteca para processamento de imagens
+# Necessária para upload e manipulação de imagens dos produtos
+Pillow==11.3.0
+
+# Dependências automáticas do Django
+asgiref==3.9.2
+sqlparse==0.5.3
+tzdata==2025.2
+
+# Dependências do sistema Python
+setuptools==65.5.0

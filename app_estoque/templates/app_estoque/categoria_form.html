@@ -1,0 +1,111 @@
+{% extends 'app_estoque/base.html' %}
+
+{% block title %}{{ titulo }} - Controle de Estoque{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">
+                <i class="bi bi-tags"></i>
+                {{ titulo }}
+            </h1>
+            <a href="{% url 'estoque:categoria_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i>
+                Voltar
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    Informações da Categoria
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Nome da Categoria -->
+                    <div class="mb-3">
+                        <label for="{{ form.nome_categoria.id_for_label }}" class="form-label">
+                            {{ form.nome_categoria.label }} <span class="text-danger">*</span>
+                        </label>
+                        {{ form.nome_categoria }}
+                        {% if form.nome_categoria.errors %}
+                            <div class="text-danger small mt-1">
+                                {% for error in form.nome_categoria.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Descrição -->
+                    <div class="mb-4">
+                        <label for="{{ form.descricao.id_for_label }}" class="form-label">
+                            {{ form.descricao.label }}
+                        </label>
+                        {{ form.descricao }}
+                        {% if form.descricao.errors %}
+                            <div class="text-danger small mt-1">
+                                {% for error in form.descricao.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Botões de ação -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'estoque:categoria_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i>
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i>
+                            {{ botao_texto }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Informações adicionais -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    Dicas
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-lightbulb"></i> Dicas importantes:</h6>
+                    <ul class="mb-0 small">
+                        <li>O nome da categoria deve ser único</li>
+                        <li>Use nomes descritivos e claros</li>
+                        <li>A descrição é opcional mas ajuda na organização</li>
+                        <li>Categorias ajudam a organizar os produtos</li>
+                    </ul>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6><i class="bi bi-exclamation-triangle"></i> Atenção:</h6>
+                    <ul class="mb-0 small">
+                        <li>Não é possível deletar categorias com produtos vinculados</li>
+                        <li>Altere os produtos antes de deletar a categoria</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

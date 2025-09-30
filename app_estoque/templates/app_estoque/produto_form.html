@@ -1,0 +1,267 @@
+{% extends 'app_estoque/base.html' %}
+
+{% block title %}{{ titulo }} - Controle de Estoque{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">
+                <i class="bi bi-box"></i>
+                {{ titulo }}
+            </h1>
+            <a href="{% url 'estoque:produto_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i>
+                Voltar
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    Informações do Produto
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <!-- Nome do Produto -->
+                        <div class="col-md-8 mb-3">
+                            <label for="{{ form.nome_produto.id_for_label }}" class="form-label">
+                                {{ form.nome_produto.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.nome_produto }}
+                            {% if form.nome_produto.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.nome_produto.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- SKU -->
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.sku.id_for_label }}" class="form-label">
+                                {{ form.sku.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.sku }}
+                            {% if form.sku.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.sku.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Descrição -->
+                    <div class="mb-3">
+                        <label for="{{ form.descricao.id_for_label }}" class="form-label">
+                            {{ form.descricao.label }}
+                        </label>
+                        {{ form.descricao }}
+                        {% if form.descricao.errors %}
+                            <div class="text-danger small mt-1">
+                                {% for error in form.descricao.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Categoria -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.categoria.id_for_label }}" class="form-label">
+                                {{ form.categoria.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.categoria }}
+                            {% if form.categoria.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.categoria.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Fornecedor Principal -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.fornecedor_principal.id_for_label }}" class="form-label">
+                                {{ form.fornecedor_principal.label }}
+                            </label>
+                            {{ form.fornecedor_principal }}
+                            {% if form.fornecedor_principal.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.fornecedor_principal.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Unidade de Medida -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.unidade.id_for_label }}" class="form-label">
+                                {{ form.unidade.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.unidade }}
+                            {% if form.unidade.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.unidade.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Ativo -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Status</label>
+                            <div class="form-check">
+                                {{ form.ativo }}
+                                <label class="form-check-label" for="{{ form.ativo.id_for_label }}">
+                                    {{ form.ativo.label }}
+                                </label>
+                            </div>
+                            {% if form.ativo.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.ativo.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <!-- Preço de Custo -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.preco_custo.id_for_label }}" class="form-label">
+                                {{ form.preco_custo.label }}
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">R$</span>
+                                {{ form.preco_custo }}
+                            </div>
+                            {% if form.preco_custo.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.preco_custo.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Preço de Venda -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.preco_venda.id_for_label }}" class="form-label">
+                                {{ form.preco_venda.label }} <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">R$</span>
+                                {{ form.preco_venda }}
+                            </div>
+                            {% if form.preco_venda.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.preco_venda.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Estoque Atual -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.estoque_atual.id_for_label }}" class="form-label">
+                                {{ form.estoque_atual.label }}
+                            </label>
+                            {{ form.estoque_atual }}
+                            {% if form.estoque_atual.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.estoque_atual.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Estoque Mínimo -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.estoque_minimo.id_for_label }}" class="form-label">
+                                {{ form.estoque_minimo.label }}
+                            </label>
+                            {{ form.estoque_minimo }}
+                            {% if form.estoque_minimo.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.estoque_minimo.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Botões de ação -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'estoque:produto_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i>
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i>
+                            {{ botao_texto }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Informações adicionais -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    Dicas
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-lightbulb"></i> Dicas importantes:</h6>
+                    <ul class="mb-0 small">
+                        <li>O SKU deve ser único para cada produto</li>
+                        <li>O preço de venda é obrigatório</li>
+                        <li>O estoque mínimo ajuda a controlar reposições</li>
+                        <li>Produtos inativos não aparecem em vendas</li>
+                    </ul>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6><i class="bi bi-exclamation-triangle"></i> Atenção:</h6>
+                    <ul class="mb-0 small">
+                        <li>Alterar o estoque atual aqui não registra movimentação</li>
+                        <li>Use a seção de movimentações para registrar entradas/saídas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends 'app_estoque/base.html' %}
+
+{% block title %}{{ titulo }} - Controle de Estoque{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">
+                <i class="bi bi-rulers"></i>
+                {{ titulo }}
+            </h1>
+            <a href="{% url 'estoque:unidade_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i>
+                Voltar
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    Informações da Unidade
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <!-- Nome da Unidade -->
+                        <div class="col-md-8 mb-3">
+                            <label for="{{ form.nome_unidade.id_for_label }}" class="form-label">
+                                {{ form.nome_unidade.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.nome_unidade }}
+                            {% if form.nome_unidade.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.nome_unidade.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Sigla -->
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.sigla.id_for_label }}" class="form-label">
+                                {{ form.sigla.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.sigla }}
+                            {% if form.sigla.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.sigla.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Botões de ação -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'estoque:unidade_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i>
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i>
+                            {{ botao_texto }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Informações adicionais -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    Dicas
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-lightbulb"></i> Dicas importantes:</h6>
+                    <ul class="mb-0 small">
+                        <li>O nome e a sigla devem ser únicos</li>
+                        <li>Use siglas curtas e claras (ex: KG, UN, L)</li>
+                        <li>A sigla será convertida para maiúsculas automaticamente</li>
+                        <li>Exemplos: Quilograma (KG), Unidade (UN), Litro (L)</li>
+                    </ul>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6><i class="bi bi-exclamation-triangle"></i> Atenção:</h6>
+                    <ul class="mb-0 small">
+                        <li>Não é possível deletar unidades com produtos vinculados</li>
+                        <li>Altere os produtos antes de deletar a unidade</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

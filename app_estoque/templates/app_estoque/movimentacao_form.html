@@ -1,0 +1,240 @@
+{% extends 'app_estoque/base.html' %}
+
+{% block title %}{{ titulo }} - Controle de Estoque{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">
+                <i class="bi bi-arrow-left-right"></i>
+                {{ titulo }}
+            </h1>
+            <a href="{% url 'estoque:movimentacao_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i>
+                Voltar
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    Dados da Movimentação
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <!-- Produto -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.produto.id_for_label }}" class="form-label">
+                                {{ form.produto.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.produto }}
+                            {% if form.produto.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.produto.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Tipo de Movimentação -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.tipo_movimentacao.id_for_label }}" class="form-label">
+                                {{ form.tipo_movimentacao.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.tipo_movimentacao }}
+                            {% if form.tipo_movimentacao.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.tipo_movimentacao.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Quantidade -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.quantidade.id_for_label }}" class="form-label">
+                                {{ form.quantidade.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.quantidade }}
+                            {% if form.quantidade.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.quantidade.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Valor Unitário -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.valor_unitario.id_for_label }}" class="form-label">
+                                {{ form.valor_unitario.label }}
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">R$</span>
+                                {{ form.valor_unitario }}
+                            </div>
+                            {% if form.valor_unitario.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.valor_unitario.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Referência de Origem -->
+                    <div class="mb-3">
+                        <label for="{{ form.referencia_origem.id_for_label }}" class="form-label">
+                            {{ form.referencia_origem.label }}
+                        </label>
+                        {{ form.referencia_origem }}
+                        {% if form.referencia_origem.errors %}
+                            <div class="text-danger small mt-1">
+                                {% for error in form.referencia_origem.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Fornecedor -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.fornecedor.id_for_label }}" class="form-label">
+                                {{ form.fornecedor.label }}
+                            </label>
+                            {{ form.fornecedor }}
+                            {% if form.fornecedor.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.fornecedor.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Cliente -->
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.cliente.id_for_label }}" class="form-label">
+                                {{ form.cliente.label }}
+                            </label>
+                            {{ form.cliente }}
+                            {% if form.cliente.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.cliente.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Observação -->
+                    <div class="mb-4">
+                        <label for="{{ form.observacao.id_for_label }}" class="form-label">
+                            {{ form.observacao.label }}
+                        </label>
+                        {{ form.observacao }}
+                        {% if form.observacao.errors %}
+                            <div class="text-danger small mt-1">
+                                {% for error in form.observacao.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Botões de ação -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'estoque:movimentacao_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i>
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i>
+                            {{ botao_texto }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Informações adicionais -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    Dicas
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-lightbulb"></i> Tipos de Movimentação:</h6>
+                    <ul class="mb-0 small">
+                        <li><strong>Entrada:</strong> Recebimento de produtos</li>
+                        <li><strong>Saída:</strong> Venda ou consumo de produtos</li>
+                        <li><strong>Ajuste Positivo:</strong> Correção para mais</li>
+                        <li><strong>Ajuste Negativo:</strong> Correção para menos</li>
+                    </ul>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6><i class="bi bi-exclamation-triangle"></i> Atenção:</h6>
+                    <ul class="mb-0 small">
+                        <li>Entradas aumentam o estoque</li>
+                        <li>Saídas diminuem o estoque</li>
+                        <li>O estoque não pode ficar negativo</li>
+                        <li>Fornecedor é recomendado para entradas</li>
+                        <li>Cliente é recomendado para saídas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript para melhorar a experiência -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tipoSelect = document.getElementById('{{ form.tipo_movimentacao.id_for_label }}');
+    const fornecedorField = document.getElementById('{{ form.fornecedor.id_for_label }}').closest('.col-md-6');
+    const clienteField = document.getElementById('{{ form.cliente.id_for_label }}').closest('.col-md-6');
+    
+    function toggleFields() {
+        const tipo = tipoSelect.value;
+        
+        if (tipo === 'ENTRADA') {
+            fornecedorField.style.display = 'block';
+            clienteField.style.display = 'none';
+        } else if (tipo === 'SAIDA') {
+            fornecedorField.style.display = 'none';
+            clienteField.style.display = 'block';
+        } else {
+            fornecedorField.style.display = 'block';
+            clienteField.style.display = 'block';
+        }
+    }
+    
+    tipoSelect.addEventListener('change', toggleFields);
+    toggleFields(); // Executa na carga inicial
+});
+</script>
+{% endblock %}
